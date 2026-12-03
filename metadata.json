@@ -1,0 +1,8 @@
+{
+  "name": "Remix Parcel Pro",
+  "description": "Courier booking, COD parcel ledger, monthly PDF reporting, and daily analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

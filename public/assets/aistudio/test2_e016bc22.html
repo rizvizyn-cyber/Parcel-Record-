@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>Parcel Pro | Premium UI</title>
+<style>
+/* =========================================
+   PREMIUM DESIGN SYSTEM & ANIMATIONS
+   ========================================= */
+:root {
+  --brand: #0f172a;
+  --brand-light: #1e293b;
+  --accent: #0ea5e9;
+  --accent-hover: #0284c7;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text-main: #0f172a;
+  --text-mut: #64748b;
+  --border: #e2e8f0;
+  --success: #10b981;
+  --success-bg: #dcfce7;
+  --danger: #ef4444;
+  --danger-bg: #fee2e2;
+  --warning: #f59e0b;
+  --warning-bg: #fef3c7;
+  --purple: #8b5cf6;
+  --purple-bg: #f3e8ff;
+  --radius: 16px;
+  --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+  --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.05);
+  --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+:root[data-theme=dark] {
+  --brand: #020617;
+  --brand-light: #1e293b;
+  --accent: #38bdf8;
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text-main: #f8fafc;
+  --text-mut: #94a3b8;
+  --border: #334155;
+  --success-bg: #064e3b;
+  --danger-bg: #7f1d1d;
+  --warning-bg: #78350f;
+  --purple-bg: #4c1d95;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body { font-family: var(--font); background: var(--bg); color: var(--text-main); overflow-x: hidden; transition: background 0.3s, color 0.3s; }
+
+/* =========================================
+   DESKTOP LAYOUT
+   ========================================= */
+@media (min-width: 900px) {
+  body { display: flex; height: 100vh; overflow: hidden; }
+  .sidebar { width: 260px; background: var(--brand); color: #fff; display: flex; flex-direction: column; z-index: 10; box-shadow: 2px 0 10px rgba(0,0,0,0.1); }
+  .sidebar-header { padding: 24px; font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--brand-light); }
+  .sidebar-header span { color: var(--accent); font-size: 24px; }
+  .sidebar-nav { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  .sidebar-nav button { background: transparent; color: #94a3b8; border: none; padding: 14px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: all 0.3s; text-align: left; }
+  .sidebar-nav button:hover { background: var(--brand-light); color: #fff; }
+  .sidebar-nav button.on { background: var(--accent); color: #fff; box-shadow: 0 4px 12px rgba(14,165,233,0.3); }
+  .sidebar-footer { padding: 20px; border-top: 1px solid var(--brand-light); }
+  .main-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+  .topbar { height: 72px; background: var(--card); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; padding: 0 32px; }
+  .page-title { font-size: 18px; font-weight: 800; }
+  .topbar-actions { display: flex; gap: 16px; align-items: center; }
+  .content-area { flex: 1; overflow-y: auto; padding: 32px; }
+  .mobile-header, .mobile-nav, #fab { display: none !important; }
+}
+
+/* =========================================
+   MOBILE LAYOUT
+   ========================================= */
+@media (max-width: 899px) {
+  .sidebar, .topbar { display: none !important; }
+  .mobile-header { background: var(--card); padding: 16px 20px; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .mobile-header h1 { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .mobile-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); display: flex; padding-bottom: env(safe-area-inset-bottom); z-index: 10; }
+  .mobile-nav button { flex: 1; background: none; border: none; padding: 12px 0; color: var(--text-mut); font-size: 10px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; transition: transform 0.2s; }
+  .mobile-nav button span { font-size: 22px; transition: transform 0.2s; }
+  .mobile-nav button.on { color: var(--accent); }
+  .mobile-nav button.on span { transform: translateY(-3px) scale(1.1); }
+  .main-content { padding-bottom: 80px; }
+  .content-area { padding: 16px; }
+  #fab { display: grid; position: fixed; right: 20px; bottom: 90px; width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 24px; box-shadow: var(--shadow-lg); z-index: 9; place-items: center; border: none; cursor: pointer; transition: transform 0.2s; }
+  #fab:active { transform: scale(0.9); }
+}
+
+/* =========================================
+   COMPONENTS
+   ========================================= */
+.card { background: var(--card); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); margin-bottom: 24px; transition: transform 0.2s; }
+.card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.card-title { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+
+/* Circular Progress Target */
+.progress-ring { width: 40px; height: 40px; border-radius: 50%; background: conic-gradient(var(--accent) 0%, var(--border) 0%); display: grid; place-items: center; position: relative; transition: background 0.5s ease; }
+.progress-ring::before { content: ''; position: absolute; inset: 4px; background: var(--card); border-radius: 50%; }
+
+/* Stats */
+.stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 24px; }
+@media (min-width: 900px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+.stat-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 8px; position: relative; overflow: hidden; transition: transform 0.2s; cursor: pointer; }
+.stat-box:hover { transform: translateY(-3px); box-shadow: var(--shadow-sm); }
+.stat-box::before { content:''; position:absolute; top:0; left:0; width: 4px; height: 100%; background: var(--accent); }
+.stat-box.booking::before { background: var(--accent); }
+.stat-box.cod::before { background: var(--purple); }
+.stat-box.cash::before { background: var(--warning); }
+.stat-box.online::before { background: var(--success); }
+.stat-box .label { font-size: 12px; font-weight: 700; color: var(--text-mut); text-transform: uppercase; letter-spacing: 0.5px; display: flex; justify-content: space-between; align-items: center; width: 100%; }
+.stat-box .value { font-size: 24px; font-weight: 800; }
+.stat-box.booking .value { color: var(--accent); }
+.stat-box.cod .value { color: var(--purple); }
+.stat-box.cash .value { color: var(--warning); }
+.stat-box.online .value { color: var(--success); }
+.trend { font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+.trend.up { color: var(--success); background: var(--success-bg); }
+.trend.down { color: var(--danger); background: var(--danger-bg); }
+.trend.neutral { color: var(--text-mut); background: var(--bg); }
+
+/* Forms */
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-size: 13px; font-weight: 700; color: var(--text-mut); margin-bottom: 8px; }
+.form-control { width: 100%; padding: 16px; border: 1px solid var(--border); border-radius: 10px; font-size: 16px; background: var(--bg); color: var(--text-main); transition: all 0.2s; outline: none; font-family: inherit; }
+.form-control:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15); background: var(--card); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+/* Quick Amounts */
+.quick-amounts { display: flex; gap: 8px; margin-top: 8px; }
+.quick-amounts button { flex: 1; padding: 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text-main); font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+.quick-amounts button:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 24px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; border: none; transition: all 0.2s; width: 100%; font-family: inherit; position: relative; overflow: hidden; }
+.btn-primary { background: var(--accent); color: #fff; box-shadow: 0 6px 15px rgba(14,165,233,0.3); }
+.btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(14,165,233,0.4); }
+.btn-primary:disabled { opacity: 0.8; cursor: not-allowed; transform: none; }
+.btn-secondary { background: var(--bg); color: var(--text-main); border: 1px solid var(--border); }
+.btn-secondary:hover { background: var(--border); }
+.btn-danger { background: var(--danger); color: #fff; }
+
+/* Loading Spinner */
+.spinner { width: 20px; height: 20px; border: 3px solid rgba(255,255,255,0.3); border-top: 3px solid #fff; border-radius: 50%; animation: spin 1s linear infinite; display: inline-block; vertical-align: middle; margin-right: 8px; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* =========================================
+   CUSTOM UI ELEMENTS (Date Picker, Select, Segmented)
+   ========================================= */
+
+/* 1. Custom Date Display Box */
+.custom-date-picker { position: relative; }
+.custom-date-trigger { width: 100%; padding: 14px 16px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; font-size: 15px; font-weight: 700; color: var(--text-main); cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all 0.2s; }
+.custom-date-trigger:hover { border-color: var(--accent); }
+.custom-date-trigger input[type="date"] { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+
+/* 2. Custom Select Dropdown (COD / Non-COD) */
+.custom-select-wrapper { position: relative; user-select: none; }
+.custom-select-trigger { padding: 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text-main); font-weight: 700; font-size: 15px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all 0.2s; }
+.custom-select-trigger:hover { border-color: var(--accent); }
+.custom-select-trigger span.arrow { transition: transform 0.3s; font-size: 12px; }
+.custom-select-wrapper.open .custom-select-trigger { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15); }
+.custom-select-wrapper.open .custom-select-trigger span.arrow { transform: rotate(180deg); }
+.custom-options { position: absolute; top: calc(100% + 8px); left: 0; right: 0; background: var(--card); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-lg); opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); z-index: 50; overflow: hidden; }
+.custom-select-wrapper.open .custom-options { opacity: 1; visibility: visible; transform: translateY(0); }
+.custom-option { padding: 16px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+.custom-option:hover, .custom-option.selected { background: var(--bg); color: var(--accent); }
+
+/* 3. Segmented Control (Sliding Pill) */
+.segmented { display: flex; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 6px; margin-bottom: 20px; position: relative; }
+.segmented button { flex: 1; padding: 12px; border: none; background: transparent; border-radius: 8px; font-size: 14px; font-weight: 700; color: var(--text-mut); cursor: pointer; transition: color 0.3s; font-family: inherit; z-index: 2; position: relative; }
+.segmented button.on { color: #fff; }
+.segmented-pill { position: absolute; top: 6px; bottom: 6px; width: calc(50% - 6px); background: var(--accent); border-radius: 8px; transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); z-index: 1; box-shadow: 0 2px 8px rgba(14,165,233,0.4); }
+.segmented[data-active="CASH"] .segmented-pill { transform: translateX(0); }
+.segmented[data-active="ONLINE"] .segmented-pill { transform: translateX(100%); }
+
+/* Data Items */
+.data-list { display: flex; flex-direction: column; gap: 12px; }
+.data-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; justify-content: space-between; align-items: center; transition: all 0.2s; cursor: pointer; }
+.data-item:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); transform: translateY(-2px); background: rgba(14, 165, 233, 0.02); }
+.data-item-info { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
+.data-item-title { font-size: 16px; font-weight: 800; color: var(--text-main); }
+.data-item-sub { font-size: 13px; color: var(--text-mut); font-weight: 500; display: flex; align-items: center; gap: 8px; }
+.data-item-actions { display: flex; gap: 8px; }
+.copy-btn { background: transparent; border: 1px solid var(--border); color: var(--text-mut); padding: 2px 6px; border-radius: 4px; font-size: 11px; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 4px; }
+.copy-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.badge { display: inline-block; padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 800; text-transform: uppercase; }
+.badge.cash { background: var(--warning-bg); color: var(--warning); }
+.badge.online { background: var(--success-bg); color: var(--success); }
+.badge.cod { background: var(--purple-bg); color: var(--purple); }
+
+/* Search Box */
+.search-container { position: relative; }
+.search-clear { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); background: var(--border); border: none; width: 24px; height: 24px; border-radius: 50%; display: none; place-items: center; cursor: pointer; color: var(--text-main); font-size: 14px; font-weight: 800; }
+.search-clear.show { display: grid; }
+
+/* Heatmap */
+.heatmap { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 16px; }
+.hm-cell { aspect-ratio: 1; border-radius: 6px; background: var(--border); display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--text-mut); cursor: pointer; transition: transform 0.2s; }
+.hm-cell:hover { transform: scale(1.1); }
+.hm-cell[data-v="1"] { background: color-mix(in srgb, var(--accent) 30%, var(--bg)); color: var(--text-main); }
+.hm-cell[data-v="2"] { background: color-mix(in srgb, var(--accent) 60%, var(--bg)); color: #fff; }
+.hm-cell[data-v="3"] { background: color-mix(in srgb, var(--accent) 100%, var(--bg)); color: #fff; }
+
+/* Empty State */
+.empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; text-align: center; color: var(--text-mut); gap: 12px; }
+.empty-state .icon { font-size: 48px; opacity: 0.5; }
+.empty-state b { color: var(--text-main); font-size: 15px; }
+.empty-state p { font-size: 13px; }
+
+/* Modern Toast & Modals */
+#toast-container { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%); z-index: 9999; display: flex; flex-direction: column; gap: 10px; width: 90%; max-width: 400px; pointer-events: none; }
+.toast { background: var(--text-main); color: var(--bg); padding: 16px 24px; border-radius: 12px; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow-lg); animation: slideUp 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; pointer-events: auto; }
+.toast.success { border-left: 6px solid var(--success); }
+.toast.error { border-left: 6px solid var(--danger); }
+.toast button { background: transparent; border: none; color: var(--accent); font-weight: 800; cursor: pointer; font-size: 14px; margin-left: auto; }
+.toast .undo-btn { color: #fff; background: var(--accent); padding: 4px 10px; border-radius: 6px; font-size: 12px; margin-left: 12px; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes fadeOut { to { opacity: 0; transform: translateY(-20px) scale(0.95); } }
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); display: none; place-items: center; z-index: 1000; opacity: 0; transition: opacity 0.3s; }
+.modal-overlay.show { display: grid; opacity: 1; }
+.modal-box { background: var(--card); padding: 32px; border-radius: 20px; width: 90%; max-width: 400px; text-align: center; box-shadow: var(--shadow-lg); transform: scale(0.9); transition: transform 0.3s; }
+.modal-overlay.show .modal-box { transform: scale(1); }
+.modal-box h3 { margin-bottom: 12px; font-size: 20px; }
+.modal-box p { color: var(--text-mut); margin-bottom: 24px; font-size: 15px; }
+.modal-actions { display: flex; gap: 12px; }
+.delete-type-box { width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 8px; font-size: 16px; text-align: center; letter-spacing: 4px; font-weight: 800; margin-bottom: 16px; text-transform: uppercase; }
+.delete-type-box:focus { border-color: var(--danger); outline: none; }
+
+/* Utilities */
+.hidden { display: none !important; }
+.text-center { text-align: center; }
+.mt-4 { margin-top: 20px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 899px) { .grid-2, .form-row { grid-template-columns: 1fr; gap: 0; } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+.tab-panel { animation: slideIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+</style>
+</head>
+<body>
+
+<div id="toast-container"></div>
+
+<!-- Custom Delete Modal -->
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal-box">
+    <h3>🗑 Delete Record?</h3>
+    <p>Kya aap waqai is record ko delete karna chahte hain?</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+      <button class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete All Typing Modal -->
+<div class="modal-overlay" id="deleteAllModal">
+  <div class="modal-box">
+    <h3>⚠️ Delete ALL Records?</h3>
+    <p style="margin-bottom: 16px;">Yeh amal wapis nahi ho sakta. Tasdeeq ke liye neeche <strong style="color:var(--danger)">DELETE</strong> likhein.</p>
+    <input type="text" id="deleteConfirmInput" class="delete-type-box" placeholder="DELETE" oninput="checkDeleteInput()">
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeDeleteAllModal()">Cancel</button>
+      <button class="btn btn-danger" id="confirmDeleteAllBtn" disabled style="opacity:0.5; cursor:not-allowed;">Delete All</button>
+    </div>
+  </div>
+</div>
+
+<!-- DESKTOP SIDEBAR -->
+<div class="sidebar">
+  <div class="sidebar-header"><span>📦</span> Parcel Pro</div>
+  <div class="sidebar-nav">
+    <button id="n1" class="on" onclick="tab(1)">📊 Dashboard</button>
+    <button id="n2" onclick="tab(2)">💰 Bookings</button>
+    <button id="n3" onclick="tab(3)">📬 Parcels</button>
+    <button id="n4" onclick="tab(4)">🔍 Search</button>
+    <button id="n5" onclick="tab(5)">📈 Reports</button>
+    <button id="n6" onclick="tab(6)">⚙️ Settings</button>
+  </div>
+  <div class="sidebar-footer">
+    <button class="btn btn-secondary" onclick="toggleTheme()">🌓 Toggle Theme</button>
+  </div>
+</div>
+
+<!-- MOBILE HEADER -->
+<div class="mobile-header">
+  <h1><span>📦</span> Parcel Pro</h1>
+  <button class="btn btn-secondary" style="width:auto; padding:8px 12px; border:none;" onclick="toggleTheme()">🌙</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+  <div class="topbar">
+    <div class="page-title" id="pageTitle">Dashboard Overview</div>
+    <div class="topbar-actions">
+      <button class="btn btn-secondary" style="width:auto;" onclick="window.print()">🖨 Print</button>
+      <button class="btn btn-primary" style="width:auto;" onclick="tab(2)">+ New Booking</button>
+    </div>
+  </div>
+
+  <div class="content-area">
+    
+    <!-- TAB 1: DASHBOARD -->
+    <div id="t1" class="tab-panel">
+      <div class="stats-grid">
+        <div class="stat-box booking" onclick="tab(2)">
+          <div class="label">
+            Today Booking 
+            <div class="progress-ring" id="ringB" title="Target: Rs 5000"></div>
+          </div>
+          <div class="value" id="sB">Rs 0</div>
+        </div>
+        <div class="stat-box cod" onclick="tab(3)">
+          <div class="label">Today COD <span id="trendC" class="trend neutral">-</span></div>
+          <div class="value" id="sC">Rs 0</div>
+        </div>
+        <div class="stat-box cash" onclick="tab(2)">
+          <div class="label">Cash Collected</div>
+          <div class="value" id="sCash">Rs 0</div>
+        </div>
+        <div class="stat-box online" onclick="tab(3)">
+          <div class="label">Online Collected</div>
+          <div class="value" id="sOnl">Rs 0</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Recent Transactions</div></div>
+          <div class="data-list" id="dashList">
+            <div class="skeleton" style="height:80px; background:var(--border); border-radius:8px;"></div>
+            <div class="skeleton" style="height:80px; background:var(--border); border-radius:8px; margin-top:12px;"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Month Activity</div></div>
+          <div class="heatmap" id="heatmap"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: BOOKING -->
+    <div id="t2" class="tab-panel hidden">
+      <div class="grid-2">
+        <div class="card" style="align-self:start;">
+          <div class="card-header"><div class="card-title" id="bTitle">Add Booking</div></div>
+          
+          <!-- Custom Date Picker -->
+          <div class="custom-date-picker form-group">
+            <label>📅 Date</label>
+            <div class="custom-date-trigger">
+              <span id="bDateText">Today</span>
+              <span>📅</span>
+              <input type="date" id="bDate" onchange="updateDateText('b'); handleManualDate('b')">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Amount (Rs)</label>
+            <input type="number" id="bAmt" class="form-control" placeholder="0" inputmode="decimal" onkeydown="handleEnter(event, 'b')">
+            <div class="quick-amounts">
+              <button onclick="addAmount('bAmt', 100)">+100</button>
+              <button onclick="addAmount('bAmt', 500)">+500</button>
+              <button onclick="addAmount('bAmt', 1000)">+1000</button>
+            </div>
+          </div>
+          <div class="form-group"><label>Customer Name / Note</label><input type="text" id="bNote" class="form-control" placeholder="Ali Khan..." onkeydown="handleEnter(event, 'b')"></div>
+          
+          <label style="font-size:13px; font-weight:700; color:var(--text-mut);">Payment Method</label>
+          <!-- Sliding Segmented Control -->
+          <div class="segmented" id="bSeg" data-active="CASH">
+            <div class="segmented-pill"></div>
+            <button class="on" onclick="setPay('b','CASH')">💵 Cash</button>
+            <button onclick="setPay('b','ONLINE')">📲 Online</button>
+          </div>
+          
+          <button class="btn btn-primary" id="bBtn" onclick="saveBooking()" style="font-size:18px; padding:18px;">💾 Save Booking</button>
+          <button class="btn btn-secondary mt-4 hidden" id="bCancel" onclick="resetB()">Cancel Edit</button>
+        </div>
+        
+        <div class="card">
+          <div class="card-header"><div class="card-title">Bookings List</div></div>
+          <div class="data-list" id="bList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: PARCEL -->
+    <div id="t3" class="tab-panel hidden">
+      <div class="grid-2">
+        <div class="card" style="align-self:start;">
+          <div class="card-header"><div class="card-title" id="pTitle">Add Parcel</div></div>
+
+          <!-- Custom Date Picker -->
+          <div class="custom-date-picker form-group">
+            <label>📅 Date</label>
+            <div class="custom-date-trigger">
+              <span id="pDateText">Today</span>
+              <span>📅</span>
+              <input type="date" id="pDate" onchange="updateDateText('p'); handleManualDate('p')">
+            </div>
+          </div>
+
+          <div class="form-group"><label>Receiver Name</label><input type="text" id="pName" class="form-control" onkeydown="handleEnter(event, 'p')"></div>
+          <div class="form-group"><label>Tracking Number</label><input type="text" id="pTrack" class="form-control" onkeydown="handleEnter(event, 'p')"></div>
+          
+          <div class="form-row">
+            <!-- Custom Dropdown -->
+            <div class="form-group">
+              <label>Type</label>
+              <div class="custom-select-wrapper" id="pTypeWrapper">
+                <div class="custom-select-trigger" onclick="toggleCustomSelect()">
+                  <span id="pTypeText">COD</span>
+                  <span class="arrow">▼</span>
+                </div>
+                <div class="custom-options">
+                  <div class="custom-option selected" onclick="selectType('COD')">COD</div>
+                  <div class="custom-option" onclick="selectType('NON')">Non-COD</div>
+                </div>
+              </div>
+              <input type="hidden" id="pType" value="COD">
+            </div>
+            <div class="form-group" id="amtBox"><label>COD Amount (Rs)</label><input type="number" id="pAmt" class="form-control" inputmode="decimal" onkeydown="handleEnter(event, 'p')"></div>
+          </div>
+
+          <div id="payBoxP">
+            <label style="font-size:13px; font-weight:700; color:var(--text-mut);">Payment Method</label>
+            <!-- Sliding Segmented Control -->
+            <div class="segmented" id="pSeg" data-active="CASH">
+              <div class="segmented-pill"></div>
+              <button class="on" onclick="setPay('p','CASH')">💵 Cash</button>
+              <button onclick="setPay('p','ONLINE')">📲 Online</button>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary" id="pBtn" onclick="saveParcel()" style="font-size:18px; padding:18px;">💾 Save Parcel</button>
+          <button class="btn btn-secondary mt-4 hidden" id="pCancel" onclick="resetP()">Cancel Edit</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-title">Parcels List</div></div>
+          <div class="data-list" id="pList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: SEARCH -->
+    <div id="t4" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-header"><div class="card-title">Search Database</div></div>
+        <div class="search-container">
+          <input type="text" id="search" class="form-control" placeholder="Search by name, tracking, or note..." oninput="doSearch()">
+          <button class="search-clear" id="searchClear" onclick="clearSearch()">×</button>
+        </div>
+        <div class="data-list mt-4" id="sList"></div>
+      </div>
+    </div>
+
+    <!-- TAB 5: REPORTS -->
+    <div id="t5" class="tab-panel hidden">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Monthly Report</div></div>
+          <div class="form-group"><label>Select Month</label><input type="month" id="mon" class="form-control" onchange="renderReport()"></div>
+          <div class="stat-box booking" style="margin-top: 16px;"><div class="label">Total Income (B + COD)</div><div class="value" id="mTotal">Rs 0</div></div>
+          <div class="stat-box cash" style="margin-top: 12px;"><div class="label">Cash Received</div><div class="value" id="mCash">Rs 0</div></div>
+          <div class="stat-box online" style="margin-top: 12px;"><div class="label">Online Received</div><div class="value" id="mOnline">Rs 0</div></div>
+        </div>
+        
+        <div class="card">
+          <div class="card-header"><div class="card-title">Previous Days History</div></div>
+          <div class="data-list" id="historyList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: SETTINGS -->
+    <div id="t6" class="tab-panel hidden">
+      <div class="card" style="max-width: 600px;">
+        <div class="card-header"><div class="card-title">Backup & Restore</div></div>
+        <button class="btn btn-secondary" onclick="backupData()">💾 Download Backup File</button>
+        <div class="form-group mt-4"><label>Restore from Backup (.json)</label><input type="file" class="form-control" id="restoreFile" accept=".json" onchange="restoreData(event)"></div>
+        <hr style="margin: 24px 0; border: none; border-top: 1px solid var(--border);">
+        <button class="btn btn-danger" onclick="openDeleteAllModal()">🗑 Delete All Records</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MOBILE BOTTOM NAV -->
+<div class="mobile-nav">
+  <button id="mn1" class="on" onclick="tab(1)"><span>📋</span>Dash</button>
+  <button id="mn2" onclick="tab(2)"><span>💰</span>Booking</button>
+  <button id="mn3" onclick="tab(3)"><span>📬</span>Parcel</button>
+  <button id="mn4" onclick="tab(4)"><span>🔍</span>Search</button>
+  <button id="mn5" onclick="tab(5)"><span>📊</span>Reports</button>
+  <button id="mn6" onclick="tab(6)"><span>⚙️</span>More</button>
+</div>
+
+<button id="fab" onclick="tab(2)">+</button>
+
+<script>
+// ==========================================
+// STATE & INIT
+// ==========================================
+let db = { bookings: [], parcels: [], lockedDays: [] };
+let currentTab = 1;
+let bPay = 'CASH', pPay = 'CASH';
+let editB = null, editP = null;
+let currentAppDate = "";
+let lastDeletedItem = null;
+
+const $ = id => document.getElementById(id);
+const fmt = n => 'Rs ' + Number(n || 0).toLocaleString();
+const todayStr = () => {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+};
+const formatNiceDate = (dStr) => {
+  const d = new Date(dStr + 'T00:00:00');
+  return d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'});
+};
+
+// Load Data
+try {
+  const saved = localStorage.getItem('parcelProPremiumUI');
+  if(saved) {
+    const parsed = JSON.parse(saved);
+    if(parsed && Array.isArray(parsed.bookings)) db = parsed;
+  }
+  if(!db.lockedDays) db.lockedDays = [];
+} catch(e) { console.log("Storage blocked"); }
+
+function saveData() {
+  try { localStorage.setItem('parcelProPremiumUI', JSON.stringify(db)); } catch(e) { showToast("Storage full!", "error"); }
+}
+
+// ==========================================
+// CUSTOM UI LOGIC (Date, Select, Segmented)
+// ==========================================
+function updateDateText(type) {
+  const d = $(type + 'Date').value;
+  const txt = $(type + 'DateText');
+  if(txt) txt.textContent = formatNiceDate(d);
+}
+
+function toggleCustomSelect() {
+  $('pTypeWrapper').classList.toggle('open');
+}
+
+function selectType(val) {
+  $('pType').value = val;
+  $('pTypeText').textContent = val === 'COD' ? 'COD' : 'Non-COD';
+  $('pTypeWrapper').classList.remove('open');
+  
+  // Update selected class
+  document.querySelectorAll('.custom-option').forEach(opt => {
+    opt.classList.toggle('selected', opt.textContent === (val === 'COD' ? 'COD' : 'Non-COD'));
+  });
+  
+  toggleCod();
+}
+
+// Close dropdown if clicked outside
+document.addEventListener('click', (e) => {
+  if(!e.target.closest('#pTypeWrapper')) {
+    $('pTypeWrapper').classList.remove('open');
+  }
+});
+
+function setPay(type, method) {
+  if(type === 'b') {
+    bPay = method;
+    localStorage.setItem('lastBPay', method);
+    const seg = $('bSeg');
+    seg.setAttribute('data-active', method);
+    seg.querySelectorAll('button').forEach((btn, i) => {
+      btn.classList.toggle('on', (i === 0 && method === 'CASH') || (i === 1 && method === 'ONLINE'));
+    });
+  } else {
+    pPay = method;
+    localStorage.setItem('lastPPay', method);
+    const seg = $('pSeg');
+    seg.setAttribute('data-active', method);
+    seg.querySelectorAll('button').forEach((btn, i) => {
+      btn.classList.toggle('on', (i === 0 && method === 'CASH') || (i === 1 && method === 'ONLINE'));
+    });
+  }
+}
+
+function toggleCod() {
+  const isCod = $('pType').value === 'COD';
+  $('amtBox').style.display = isCod ? 'block' : 'none';
+  $('payBoxP').style.display = isCod ? 'block' : 'none';
+}
+
+// ==========================================
+// CIRCULAR PROGRESS RING LOGIC
+// ==========================================
+function updateProgressRing(current, target) {
+  const ring = $('ringB');
+  if(!ring) return;
+  let percent = (current / target) * 100;
+  if(percent > 100) percent = 100;
+  ring.style.background = `conic-gradient(var(--accent) ${percent}%, var(--border) 0%)`;
+}
+
+// ==========================================
+// LOADING SPINNER
+// ==========================================
+function showBtnLoading(btnId, originalText) {
+  const btn = $(btnId);
+  if(!btn) return;
+  btn.disabled = true;
+  btn.innerHTML = `<span class="spinner"></span> Saving...`;
+  setTimeout(() => {
+    btn.disabled = false;
+    btn.innerHTML = originalText;
+  }, 600);
+}
+
+// ==========================================
+// KEYBOARD SHORTCUTS
+// ==========================================
+document.addEventListener('keydown', (e) => {
+  if(e.ctrlKey && e.key === 'b') { e.preventDefault(); tab(2); }
+  if(e.ctrlKey && e.key === 'p') { e.preventDefault(); tab(3); }
+  if(e.ctrlKey && e.key === 's') { 
+    e.preventDefault(); 
+    if(currentTab === 2) saveBooking();
+    if(currentTab === 3) saveParcel();
+  }
+  if(e.key === 'Escape') {
+    if(editB) { resetB(); showToast('Edit cancelled'); }
+    if(editP) { resetP(); showToast('Edit cancelled'); }
+  }
+});
+
+// ==========================================
+// DRAFT SAVE
+// ==========================================
+function saveDrafts() {
+  const drafts = {
+    bAmt: $('bAmt') ? $('bAmt').value : '',
+    bNote: $('bNote') ? $('bNote').value : '',
+    pName: $('pName') ? $('pName').value : '',
+    pTrack: $('pTrack') ? $('pTrack').value : '',
+    pAmt: $('pAmt') ? $('pAmt').value : ''
+  };
+  localStorage.setItem('parcelDraftsUI', JSON.stringify(drafts));
+}
+
+function loadDrafts() {
+  try {
+    const drafts = JSON.parse(localStorage.getItem('parcelDraftsUI') || '{}');
+    if(drafts.bAmt && $('bAmt') && !editB) $('bAmt').value = drafts.bAmt;
+    if(drafts.bNote && $('bNote') && !editB) $('bNote').value = drafts.bNote;
+    if(drafts.pName && $('pName') && !editP) $('pName').value = drafts.pName;
+    if(drafts.pTrack && $('pTrack') && !editP) $('pTrack').value = drafts.pTrack;
+    if(drafts.pAmt && $('pAmt') && !editP) $('pAmt').value = drafts.pAmt;
+  } catch(e){}
+}
+
+function clearDrafts() {
+  localStorage.removeItem('parcelDraftsUI');
+}
+
+// ==========================================
+// QUICK AMOUNT & SEARCH CLEAR
+// ==========================================
+function addAmount(inputId, amount) {
+  const input = $(inputId);
+  if(!input) return;
+  const current = parseFloat(input.value) || 0;
+  input.value = current + amount;
+  input.focus();
+}
+
+function clearSearch() {
+  $('search').value = '';
+  $('searchClear').classList.remove('show');
+  doSearch();
+}
+
+// ==========================================
+// COPY TRACKING
+// ==========================================
+function copyTracking(text) {
+  if(navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast('📋 Tracking number copied!');
+    }).catch(() => {
+      showToast('Copy failed', 'error');
+    });
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    showToast('📋 Copied!');
+  }
+}
+
+// ==========================================
+// UNDO DELETE
+// ==========================================
+function undoDelete() {
+  if(!lastDeletedItem) return;
+  if(lastDeletedItem.type === 'b') {
+    db.bookings.push(lastDeletedItem.item);
+  } else {
+    db.parcels.push(lastDeletedItem.item);
+  }
+  saveData();
+  renderDash(); renderBList(); renderPList();
+  lastDeletedItem = null;
+  showToast('Record restored!');
+}
+
+// ==========================================
+// TREND
+// ==========================================
+function calculateTrend(current, previous) {
+  if(previous === 0 && current === 0) return { text: '-', class: 'neutral' };
+  if(previous === 0) return { text: 'NEW', class: 'up' };
+  const pct = ((current - previous) / previous) * 100;
+  if(pct > 0) return { text: `↑ ${Math.abs(pct).toFixed(0)}%`, class: 'up' };
+  if(pct < 0) return { text: `↓ ${Math.abs(pct).toFixed(0)}%`, class: 'down' };
+  return { text: '-', class: 'neutral' };
+}
+
+// ==========================================
+// DELETE MODALS
+// ==========================================
+let deleteTarget = null;
+
+function openDeleteModal(type, id) {
+  deleteTarget = { type, id };
+  $('deleteModal').classList.add('show');
+}
+
+function closeDeleteModal() {
+  $('deleteModal').classList.remove('show');
+  deleteTarget = null;
+}
+
+$('confirmDeleteBtn').onclick = () => {
+  if(!deleteTarget) return;
+  if(deleteTarget.type === 'b') {
+    const item = db.bookings.find(x => x.id === deleteTarget.id);
+    if(item) lastDeletedItem = { type: 'b', item: {...item} };
+    db.bookings = db.bookings.filter(y => y.id !== deleteTarget.id);
+  } else {
+    const item = db.parcels.find(x => x.id === deleteTarget.id);
+    if(item) lastDeletedItem = { type: 'p', item: {...item} };
+    db.parcels = db.parcels.filter(y => y.id !== deleteTarget.id);
+  }
+  saveData();
+  renderDash(); renderBList(); renderPList();
+  
+  const container = $('toast-container');
+  const toast = document.createElement('div');
+  toast.className = `toast success`;
+  toast.innerHTML = `<span>Record deleted</span><button class="undo-btn" onclick="undoDelete(); this.closest('.toast').remove();">Undo</button>`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    if(toast.parentElement) {
+      toast.style.animation = 'fadeOut 0.3s ease forwards';
+      setTimeout(() => toast.remove(), 300);
+    }
+  }, 5000);
+  
+  closeDeleteModal();
+};
+
+function openDeleteAllModal() {
+  $('deleteConfirmInput').value = '';
+  $('confirmDeleteAllBtn').disabled = true;
+  $('confirmDeleteAllBtn').style.opacity = '0.5';
+  $('confirmDeleteAllBtn').style.cursor = 'not-allowed';
+  $('deleteAllModal').classList.add('show');
+}
+
+function closeDeleteAllModal() {
+  $('deleteAllModal').classList.remove('show');
+}
+
+function checkDeleteInput() {
+  const val = $('deleteConfirmInput').value.toUpperCase();
+  const btn = $('confirmDeleteAllBtn');
+  if(val === 'DELETE') {
+    btn.disabled = false;
+    btn.style.opacity = '1';
+    btn.style.cursor = 'pointer';
+  } else {
+    btn.disabled = true;
+    btn.style.opacity = '0.5';
+    btn.style.cursor = 'not-allowed';
+  }
+}
+
+$('confirmDeleteAllBtn').onclick = () => {
+  db = { bookings: [], parcels: [], lockedDays: [] };
+  saveData(); renderDash(); renderBList(); renderPList(); showToast('All data cleared.');
+  closeDeleteAllModal();
+};
+
+// ==========================================
+// ENTER TO SAVE & AUTO DATE
+// ==========================================
+function handleEnter(e, type) {
+  if(e.key === 'Enter') {
+    e.preventDefault();
+    if(type === 'b') saveBooking();
+    else saveParcel();
+  }
+}
+
+function checkDateRollover() {
+  const today = todayStr();
+  if (currentAppDate !== today) {
+    currentAppDate = today;
+    if($('bDate') && !editB) { $('bDate').value = today; updateDateText('b'); }
+    if($('pDate') && !editP) { $('pDate').value = today; updateDateText('p'); }
+    resetB(); resetP();
+    renderDash(); renderBList(); renderPList();
+    showToast(`Naya din shuru! (${formatNiceDate(today)})`, 'success');
+  }
+}
+
+function handleManualDate(type) {
+  if(type === 'b' && $('bDate').value > todayStr()) {
+    showToast('Future date allowed nahi hai', 'error');
+    $('bDate').value = todayStr();
+    updateDateText('b');
+  }
+  if(type === 'p' && $('pDate').value > todayStr()) {
+    showToast('Future date allowed nahi hai', 'error');
+    $('pDate').value = todayStr();
+    updateDateText('p');
+  }
+}
+
+// ==========================================
+// TOAST & ANIMATION
+// ==========================================
+function showToast(message, type = 'success') {
+  const container = $('toast-container');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<span>${message}</span><button onclick="this.parentElement.remove()">OK</button>`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.animation = 'fadeOut 0.3s ease forwards';
+    setTimeout(() => toast.remove(), 300);
+  }, 3500);
+}
+
+function animateValue(el, start, end, duration) {
+  if(!el) return;
+  let startTimestamp = null;
+  const step = (timestamp) => {
+    if (!startTimestamp) startTimestamp = timestamp;
+    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+    el.textContent = 'Rs ' + Math.floor(progress * (end - start) + start).toLocaleString();
+    if (progress < 1) window.requestAnimationFrame(step);
+  };
+  window.requestAnimationFrame(step);
+}
+
+// ==========================================
+// NAVIGATION & THEME
+// ==========================================
+function tab(n) {
+  if(currentTab === 2) saveDrafts();
+  if(currentTab === 3) saveDrafts();
+  
+  currentTab = n;
+  for(let i=1; i<=6; i++) {
+    if($('t'+i)) $('t'+i).classList.toggle('hidden', i !== n);
+    if($('n'+i)) $('n'+i).classList.toggle('on', i === n);
+    if($('mn'+i)) $('mn'+i).classList.toggle('on', i === n);
+  }
+  const titles = { 1:'Dashboard Overview', 2:'Bookings', 3:'Parcels', 4:'Search', 5:'Reports', 6:'Settings' };
+  if($('pageTitle')) $('pageTitle').textContent = titles[n] || 'Dashboard';
+  
+  if($('fab')) $('fab').style.display = (n === 2 || n === 3) ? 'none' : 'grid';
+  
+  if(n === 1) renderDash();
+  if(n === 2) { renderBList(); loadDrafts(); }
+  if(n === 3) { renderPList(); loadDrafts(); }
+  if(n === 5) { renderReport(); renderHistory(); }
+}
+
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('theme', next); } catch(e){}
+}
+try {
+  const t = localStorage.getItem('theme') || 'light';
+  document.documentElement.setAttribute('data-theme', t);
+} catch(e){}
+
+// Load remembered payment type
+try {
+  if(localStorage.getItem('lastBPay')) setPay('b', localStorage.getItem('lastBPay'));
+  if(localStorage.getItem('lastPPay')) setPay('p', localStorage.getItem('lastPPay'));
+} catch(e){}
+
+// ==========================================
+// BOOKINGS LOGIC
+// ==========================================
+function saveBooking() {
+  const amt = parseFloat($('bAmt').value);
+  if(!amt || amt <= 0) return showToast('Enter a valid amount', 'error');
+  
+  const date = $('bDate').value || todayStr();
+  if(db.lockedDays.includes(date)) return showToast('This day is locked!', 'error');
+
+  showBtnLoading('bBtn', editB ? '💾 Update Booking' : '💾 Save Booking');
+
+  setTimeout(() => {
+    if(editB) {
+      const item = db.bookings.find(x => x.id === editB);
+      if(item) { item.amount = amt; item.note = $('bNote').value; item.pay = bPay; item.date = date; }
+    } else {
+      db.bookings.push({ id: Date.now().toString(), date: date, amount: amt, note: $('bNote').value, pay: bPay });
+    }
+    
+    saveData(); resetB(); renderDash(); renderBList(); showToast('💾 Booking saved!');
+    clearDrafts();
+    $('bAmt').value = ''; $('bNote').value = ''; $('bAmt').focus();
+  }, 600);
+}
+
+function resetB() {
+  editB = null; $('bAmt').value = ''; $('bNote').value = '';
+  $('bDate').value = currentAppDate;
+  updateDateText('b');
+  $('bBtn').textContent = '💾 Save Booking'; $('bTitle').textContent = 'Add Booking';
+  $('bCancel').classList.add('hidden');
+  clearDrafts();
+}
+
+function editBooking(id) {
+  const x = db.bookings.find(y => y.id === id); if(!x) return;
+  editB = id; 
+  $('bAmt').value = x.amount; $('bNote').value = x.note || ''; $('bDate').value = x.date; updateDateText('b');
+  setPay('b', x.pay);
+  $('bBtn').textContent = '💾 Update Booking'; $('bTitle').textContent = 'Edit Booking';
+  $('bCancel').classList.remove('hidden'); 
+  tab(2);
+}
+
+// ==========================================
+// PARCELS LOGIC
+// ==========================================
+function saveParcel() {
+  const name = $('pName').value.trim();
+  const tr = $('pTrack').value.trim();
+  if(!name && !tr) return showToast('Enter receiver name or tracking number', 'error');
+  
+  const date = $('pDate').value || todayStr();
+  if(db.lockedDays.includes(date)) return showToast('This day is locked!', 'error');
+
+  let amt = 0;
+  if($('pType').value === 'COD') {
+    amt = parseFloat($('pAmt').value);
+    if(!amt || amt <= 0) return showToast('Enter valid COD amount', 'error');
+  }
+
+  showBtnLoading('pBtn', editP ? '💾 Update Parcel' : '💾 Save Parcel');
+
+  setTimeout(() => {
+    if(editP) {
+      const item = db.parcels.find(x => x.id === editP);
+      if(item) { item.name = name; item.tracking = tr; item.type = $('pType').value; item.amount = amt; item.pay = pPay; item.date = date; }
+    } else {
+      db.parcels.push({ id: Date.now().toString(), date: date, name, tracking: tr, type: $('pType').value, amount: amt, pay: pPay });
+    }
+    
+    saveData(); resetP(); renderDash(); renderPList(); showToast('💾 Parcel saved!');
+    clearDrafts();
+    $('pName').value = ''; $('pTrack').value = ''; $('pAmt').value = '';
+  }, 600);
+}
+
+function resetP() {
+  editP = null; $('pName').value = ''; $('pTrack').value = ''; $('pAmt').value = '';
+  $('pDate').value = currentAppDate;
+  updateDateText('p');
+  $('pBtn').textContent = '💾 Save Parcel'; $('pTitle').textContent = 'Add Parcel';
+  $('pCancel').classList.add('hidden');
+  clearDrafts();
+}
+
+function editParcel(id) {
+  const x = db.parcels.find(y => y.id === id); if(!x) return;
+  editP = id; 
+  $('pName').value = x.name || ''; $('pTrack').value = x.tracking || ''; 
+  $('pType').value = x.type; $('pTypeText').textContent = x.type === 'COD' ? 'COD' : 'Non-COD';
+  selectType(x.type);
+  $('pAmt').value = x.amount || ''; $('pDate').value = x.date; updateDateText('p');
+  setPay('p', x.pay); toggleCod();
+  $('pBtn').textContent = '💾 Update Parcel'; $('pTitle').textContent = 'Edit Parcel';
+  $('pCancel').classList.remove('hidden'); 
+  tab(3);
+}
+
+// ==========================================
+// RENDER FUNCTIONS & DOUBLE CLICK TO EDIT
+// ==========================================
+function renderDash() {
+  const today = currentAppDate; 
+  const b = db.bookings.filter(x => x.date === today);
+  const p = db.parcels.filter(x => x.date === today);
+  
+  const totalB = b.reduce((s,x) => s + x.amount, 0);
+  const totalC = p.filter(x => x.type === 'COD').reduce((s,x) => s + x.amount, 0);
+  const cash = [...b, ...p].filter(x => x.pay === 'CASH').reduce((s,x) => s + x.amount, 0);
+  const online = [...b, ...p].filter(x => x.pay === 'ONLINE').reduce((s,x) => s + x.amount, 0);
+  
+  animateValue($('sB'), 0, totalB, 800);
+  animateValue($('sC'), 0, totalC, 800);
+  animateValue($('sCash'), 0, cash, 800);
+  animateValue($('sOnl'), 0, online, 800);
+
+  updateProgressRing(totalB, 5000);
+
+  const lastWeek = new Date();
+  lastWeek.setDate(lastWeek.getDate() - 7);
+  const lwStr = lastWeek.toISOString().split('T')[0];
+  const lwC = db.parcels.filter(x => x.date === lwStr && x.type === 'COD').reduce((s,x)=>s+x.amount, 0);
+  
+  const tC = calculateTrend(totalC, lwC);
+  $('trendC').className = `trend ${tC.class}`;
+  $('trendC').textContent = tC.text;
+
+  const dashItems = [...b.map(x => ({...x, kind:'Booking'})), ...p.map(x => ({...x, kind:'Parcel'}))].reverse();
+  
+  setTimeout(() => {
+    if(!dashItems.length) {
+      $('dashList').innerHTML = `
+        <div class="empty-state">
+          <div class="icon">📭</div>
+          <b>Aaj koi entry nahi hui</b>
+          <p>Naya record add karne ke liye + button dabayein</p>
+        </div>`;
+      return;
+    }
+    $('dashList').innerHTML = dashItems.map(x => `
+      <div class="data-item" style="animation: fadeIn 0.3s ease;" ondblclick="handleDoubleClick('${x.kind}', '${x.id}')">
+        <div class="data-item-info">
+          <div class="data-item-title">${x.kind === 'Booking' ? fmt(x.amount) : (x.name || x.tracking)}</div>
+          <div class="data-item-sub">${x.kind} ${x.note ? '• ' + x.note : ''}</div>
+        </div>
+        <span class="badge ${x.pay.toLowerCase()}">${x.pay}</span>
+      </div>
+    `).join('');
+  }, 200);
+
+  renderHeatmap();
+}
+
+function handleDoubleClick(kind, id) {
+  if(kind === 'Booking') editBooking(id);
+  else editParcel(id);
+}
+
+function renderHeatmap() {
+  const d = new Date();
+  const year = d.getFullYear(), month = d.getMonth();
+  const days = new Date(year, month + 1, 0).getDate();
+  let html = '';
+  for(let i=1; i<=days; i++) {
+    const ds = year + '-' + String(month+1).padStart(2,'0') + '-' + String(i).padStart(2,'0');
+    const c = db.bookings.filter(x => x.date === ds).length + db.parcels.filter(x => x.date === ds).length;
+    const v = c === 0 ? 0 : c < 3 ? 1 : c < 6 ? 2 : 3;
+    html += `<div class="hm-cell" data-v="${v}" title="${c} records">${i}</div>`;
+  }
+  $('heatmap').innerHTML = html;
+}
+
+function renderBList() {
+  const b = [...db.bookings].sort((a,b) => b.date.localeCompare(a.date));
+  if(!b.length) {
+    $('bList').innerHTML = `<div class="empty-state"><div class="icon">💰</div><b>Koi booking nahi</b></div>`;
+    return;
+  }
+  $('bList').innerHTML = b.map(x => `
+    <div class="data-item" style="animation: fadeIn 0.3s ease;" ondblclick="editBooking('${x.id}')">
+      <div class="data-item-info">
+        <div class="data-item-title">${fmt(x.amount)} <span style="font-size:11px; color:var(--text-mut); margin-left:8px;">${x.date}</span></div>
+        <div class="data-item-sub">${x.note || 'No note'}</div>
+      </div>
+      <div class="data-item-actions">
+        <button class="btn btn-secondary" style="width:auto; padding:8px 12px;" onclick="editBooking('${x.id}')">✏️</button>
+        <button class="btn btn-danger" style="width:auto; padding:8px 12px;" onclick="openDeleteModal('b', '${x.id}')">🗑</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderPList() {
+  const p = [...db.parcels].sort((a,b) => b.date.localeCompare(a.date));
+  if(!p.length) {
+    $('pList').innerHTML = `<div class="empty-state"><div class="icon">📬</div><b>Koi parcel nahi</b></div>`;
+    return;
+  }
+  $('pList').innerHTML = p.map(x => `
+    <div class="data-item" style="animation: fadeIn 0.3s ease;" ondblclick="editParcel('${x.id}')">
+      <div class="data-item-info">
+        <div class="data-item-title">${x.name || 'No Name'} <span style="font-size:11px; color:var(--text-mut); margin-left:8px;">${x.date}</span></div>
+        <div class="data-item-sub">
+          ${x.tracking ? `<span>${x.tracking}</span> <button class="copy-btn" onclick="copyTracking('${x.tracking.replace(/'/g, "\\'")}')">📋 Copy</button>` : '<span>No tracking</span>'}
+          • ${x.type} ${x.type==='COD'?('• '+fmt(x.amount)):''}
+        </div>
+      </div>
+      <div class="data-item-actions">
+        <button class="btn btn-secondary" style="width:auto; padding:8px 12px;" onclick="editParcel('${x.id}')">✏️</button>
+        <button class="btn btn-danger" style="width:auto; padding:8px 12px;" onclick="openDeleteModal('p', '${x.id}')">🗑</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ==========================================
+// SEARCH
+// ==========================================
+function doSearch() {
+  const q = $('search').value.toLowerCase();
+  $('searchClear').classList.toggle('show', !!q);
+  
+  if(!q) { $('sList').innerHTML = ''; return; }
+  const b = db.bookings.filter(x => (x.note||'').toLowerCase().includes(q));
+  const p = db.parcels.filter(x => (x.name||'').toLowerCase().includes(q) || (x.tracking||'').toLowerCase().includes(q));
+  
+  $('sList').innerHTML = [
+    ...b.map(x=>`<div class="data-item" ondblclick="editBooking('${x.id}')"><div class="data-item-info"><div class="data-item-title">Booking: ${fmt(x.amount)}</div><div class="data-item-sub">${x.date} • ${x.note||''}</div></div></div>`), 
+    ...p.map(x=>`<div class="data-item" ondblclick="editParcel('${x.id}')"><div class="data-item-info"><div class="data-item-title">${x.name}</div><div class="data-item-sub">${x.date} • ${x.tracking}</div></div></div>`)
+  ].join('') || '<div class="empty-state"><div class="icon">🔍</div><b>Kuch nahi mila</b></div>';
+}
+
+// ==========================================
+// REPORTS
+// ==========================================
+function renderReport() {
+  const m = $('mon').value;
+  if(!m) return;
+  const b = db.bookings.filter(x => x.date.startsWith(m));
+  const p = db.parcels.filter(x => x.date.startsWith(m));
+  
+  const totalB = b.reduce((s,x)=>s+x.amount, 0);
+  const totalC = p.filter(x => x.type === 'COD').reduce((s,x)=>s+x.amount, 0);
+  const cash = [...b, ...p].filter(x => x.pay === 'CASH').reduce((s,x)=>s+x.amount, 0);
+  const online = [...b, ...p].filter(x => x.pay === 'ONLINE').reduce((s,x)=>s+x.amount, 0);
+  
+  animateValue($('mTotal'), 0, totalB + totalC, 800);
+  animateValue($('mCash'), 0, cash, 800);
+  animateValue($('mOnline'), 0, online, 800);
+}
+
+function renderHistory() {
+  const dates = [...new Set(db.bookings.map(x=>x.date).concat(db.parcels.map(x=>x.date)))].sort().reverse();
+  $('historyList').innerHTML = dates.map(d => {
+    const b = db.bookings.filter(x => x.date === d).reduce((s,x)=>s+x.amount,0);
+    const p = db.parcels.filter(x => x.date === d && x.type==='COD').reduce((s,x)=>s+x.amount,0);
+    return `<div class="data-item" style="cursor:pointer;">
+      <div class="data-item-info">
+        <div class="data-item-title">${formatNiceDate(d)}</div>
+        <div class="data-item-sub">Booking: ${fmt(b)} • COD: ${fmt(p)}</div>
+      </div>
+      <span style="color:var(--text-mut); font-size:20px;">›</span>
+    </div>`;
+  }).join('') || '<div class="empty-state"><div class="icon">🗂</div><b>Koi history nahi</b></div>';
+}
+
+// ==========================================
+// BACKUP & RESTORE
+// ==========================================
+function backupData() {
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(db));
+  const dlAnchorElem = document.createElement('a');
+  dlAnchorElem.setAttribute("href", dataStr);
+  dlAnchorElem.setAttribute("download", "parcel-backup-" + todayStr() + ".json");
+  dlAnchorElem.click();
+  showToast('Backup downloaded!');
+}
+
+function restoreData(event) {
+  const file = event.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if(parsed && Array.isArray(parsed.bookings)) {
+        if(confirm('This will replace all current data. Continue?')) {
+          db = parsed;
+          if(!db.lockedDays) db.lockedDays = [];
+          saveData(); renderDash(); renderBList(); renderPList(); showToast('Data Restored!');
+        }
+      } else { showToast('Invalid backup file.', 'error'); }
+    } catch(err) { showToast('Error reading file.', 'error'); }
+  };
+  reader.readAsText(file);
+}
+
+// INIT
+currentAppDate = todayStr();
+if($('bDate')) { $('bDate').value = currentAppDate; updateDateText('b'); }
+if($('pDate')) { $('pDate').value = currentAppDate; updateDateText('p'); }
+if($('mon')) $('mon').value = currentAppDate.slice(0, 7);
+
+tab(1);
+setInterval(checkDateRollover, 60000); 
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+    <linearGradient id="accent" x1="128" y1="108" x2="384" y2="404" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <rect x="14" y="14" width="484" height="484" rx="98" stroke="#1e293b" stroke-width="6" />
+  <!-- Isometric parcel emblem -->
+  <path d="M256 106L386 178V334L256 406L126 334V178L256 106Z" stroke="url(#accent)" stroke-width="24" stroke-linejoin="round" fill="#0c4a6e" fill-opacity="0.35" />
+  <path d="M126 178L256 250L386 178" stroke="#38bdf8" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M256 250V406" stroke="#38bdf8" stroke-width="22" stroke-linecap="round" />
+  <path d="M192 142L322 214" stroke="#bae6fd" stroke-width="18" stroke-linecap="round" />
+  <!-- Ledger badge -->
+  <circle cx="364" cy="356" r="54" fill="#0284c7" stroke="#0f172a" stroke-width="12" />
+  <path d="M342 356L358 372L388 340" stroke="#ffffff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
