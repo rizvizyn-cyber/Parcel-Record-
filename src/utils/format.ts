@@ -47,22 +47,20 @@ export function calculateTrend(
   periodLabel = 'last wk',
 ): {
   label: string;
+  value: string;
   direction: 'up' | 'down' | 'neutral';
 } {
-  if (previous === 0 && current === 0) {
-    return { label: `0% vs ${periodLabel}`, direction: 'neutral' };
-  }
-  if (previous === 0) {
-    return { label: `New vs ${periodLabel}`, direction: 'up' };
-  }
-  const pct = ((current - previous) / previous) * 100;
-  if (pct > 0) {
-    return { label: `+${Math.round(pct)}% vs ${periodLabel}`, direction: 'up' };
-  }
-  if (pct < 0) {
-    return { label: `-${Math.abs(Math.round(pct))}% vs ${periodLabel}`, direction: 'down' };
-  }
-  return { label: `0% vs ${periodLabel}`, direction: 'neutral' };
+  const build = (value: string, direction: 'up' | 'down' | 'neutral') => ({
+    label: `${value} vs ${periodLabel}`,
+    value,
+    direction,
+  });
+  if (previous === 0 && current === 0) return build('0%', 'neutral');
+  if (previous === 0) return build('New', 'up');
+  const pct = Math.round(((current - previous) / previous) * 100);
+  if (pct > 0) return build(`+${pct}%`, 'up');
+  if (pct < 0) return build(`-${Math.abs(pct)}%`, 'down');
+  return build('0%', 'neutral');
 }
 
 export function getCnicDigits(value: string): string {

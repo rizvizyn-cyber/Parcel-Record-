@@ -367,6 +367,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               </div>
             ) : (
               <span
+                title={todayStats.bookingTrend.label}
+                aria-label={todayStats.bookingTrend.label}
                 className={`inline-flex shrink-0 items-center gap-1 font-mono text-xs font-semibold ${
                   todayStats.bookingTrend.direction === 'up'
                     ? 'text-emerald-600 dark:text-emerald-400'
@@ -378,7 +380,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 {todayStats.bookingTrend.direction === 'up' && <ArrowUpRight className="h-3.5 w-3.5" />}
                 {todayStats.bookingTrend.direction === 'down' && <ArrowDownRight className="h-3.5 w-3.5" />}
                 {todayStats.bookingTrend.direction === 'neutral' && <Minus className="h-3.5 w-3.5" />}
-                {todayStats.bookingTrend.label}
+                {todayStats.bookingTrend.value}
               </span>
             )}
           </div>
@@ -405,6 +407,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               Today COD
             </span>
             <span
+              title={todayStats.codTrend.label}
+              aria-label={todayStats.codTrend.label}
               className={`inline-flex shrink-0 items-center gap-1 font-mono text-xs font-semibold ${
                 todayStats.codTrend.direction === 'up'
                   ? 'text-emerald-600 dark:text-emerald-400'
@@ -416,7 +420,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               {todayStats.codTrend.direction === 'up' && <ArrowUpRight className="h-3.5 w-3.5" />}
               {todayStats.codTrend.direction === 'down' && <ArrowDownRight className="h-3.5 w-3.5" />}
               {todayStats.codTrend.direction === 'neutral' && <Minus className="h-3.5 w-3.5" />}
-              {todayStats.codTrend.label}
+              {todayStats.codTrend.value}
             </span>
           </div>
           <p className="truncate font-mono text-2xl font-bold tabular-nums text-violet-600 dark:text-violet-400">
