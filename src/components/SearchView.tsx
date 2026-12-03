@@ -199,8 +199,9 @@ export const SearchView: React.FC<SearchViewProps> = ({
             <input
               type="text"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search by name, tracking ID, CNIC, note, or YYYY-MM-DD..."
+  onChange={(e) => setQuery(e.target.value)}
+  aria-label="Search records"
+  placeholder="Search by name, tracking ID, CNIC, note, or YYYY-MM-DD..."
               className="w-full rounded-lg border border-slate-200 bg-slate-50/90 py-2.5 pl-10 pr-10 text-base sm:text-sm text-slate-900 outline-none transition-colors focus:border-sky-500 focus:bg-white dark:border-slate-700 dark:bg-slate-950/90 dark:text-slate-100 dark:focus:bg-slate-900"
             />
             {query && (
