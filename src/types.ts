@@ -38,6 +38,7 @@ export interface ToastMessage {
   message: string;
   tone: 'success' | 'error' | 'info';
   undoAction?: () => void;
+  actionLabel?: string;
 }
 
 export interface DraftState {

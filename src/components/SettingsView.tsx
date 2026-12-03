@@ -521,7 +521,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 Auto-Lock &amp; PDF Past Days Regularly
               </p>
               <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                At midnight or when reopening the site, automatically locks unlocked past days and exports their PDF.
+                At midnight or on reopen, advances to today&apos;s date, resets Today totals to Rs 0 while keeping past history, locks unlocked past days, and exports their PDF.
               </p>
             </div>
             <button

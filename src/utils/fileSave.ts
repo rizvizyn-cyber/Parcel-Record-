@@ -3,7 +3,10 @@ export interface SaveBlobOptions {
   filename: string;
   mimeType: string;
   title?: string;
+  isAutoTriggered?: boolean;
 }
+
+export type SaveBlobResult = 'shared' | 'downloaded' | 'needs-tap';
 
 export function isAndroidWebViewEnv(): boolean {
   if (typeof window === 'undefined' || typeof navigator === 'undefined') {
@@ -19,7 +22,8 @@ export function isAndroidWebViewEnv(): boolean {
   const hasNativeBridge = Boolean(
     win.Capacitor || win.cordova || win.ReactNativeWebView || win.Android,
   );
-  const isAndroidWV = /\bAndroid\b/i.test(ua) && (/;\s*wv\b/i.test(ua) || /\bVersion\/\d+\.\d+/i.test(ua));
+  const isAndroidWV =
+    /\bAndroid\b/i.test(ua) && (/;\s*wv\b/i.test(ua) || /\bVersion\/\d+\.\d+/i.test(ua));
   const isLocalContainerScheme =
     window.location.protocol === 'file:' ||
     window.location.protocol === 'capacitor:' ||
@@ -57,15 +61,24 @@ function triggerBlobDownload(blob: Blob, filename: string): void {
   window.setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
 
-export function saveBlobSafe({ blob, filename, mimeType, title }: SaveBlobOptions): void {
+export async function saveBlobSafe({
+  blob,
+  filename,
+  mimeType,
+  title,
+  isAutoTriggered = false,
+}: SaveBlobOptions): Promise<SaveBlobResult> {
   if (typeof window === 'undefined' || typeof document === 'undefined') {
-    return;
+    return 'needs-tap';
   }
 
-  // Inside Android WebView / APK containers, blob: URLs often fail in DownloadManager.
-  // Synchronously invoke Android Web Share sheet when supported (keeping user activation),
-  // falling back to a base64 data: URI download if Web Share is unavailable.
+  // Inside Android WebView / APK containers, blob: URLs often fail in DownloadManager,
+  // and background Web Share without a user tap is blocked by the OS.
   if (isAndroidWebViewEnv()) {
+    const userAct = (navigator as Navigator & { userActivation?: { isActive: boolean } })
+      .userActivation;
+    const hasUserActivation = userAct ? userAct.isActive : !isAutoTriggered;
+
     try {
       const file = new File([blob], filename, { type: mimeType });
       if (
@@ -74,26 +87,38 @@ export function saveBlobSafe({ blob, filename, mimeType, title }: SaveBlobOption
         typeof navigator.canShare === 'function' &&
         navigator.canShare({ files: [file] })
       ) {
-        void navigator
-          .share({
+        if (!hasUserActivation && isAutoTriggered) {
+          return 'needs-tap';
+        }
+        try {
+          await navigator.share({
             files: [file],
             title: title || filename,
-          })
-          .catch((err: unknown) => {
-            const name = err instanceof Error ? err.name : '';
-            if (name !== 'AbortError') {
-              triggerDataUrlDownload(blob, filename);
-            }
           });
-        return;
+          return 'shared';
+        } catch (err: unknown) {
+          const name = err instanceof Error ? err.name : '';
+          if (name === 'AbortError') {
+            return 'needs-tap';
+          }
+          if (name === 'NotAllowedError' && isAutoTriggered) {
+            return 'needs-tap';
+          }
+          triggerDataUrlDownload(blob, filename);
+          return 'downloaded';
+        }
       }
     } catch {
       // Fallback to data URI download below
     }
 
+    if (isAutoTriggered) {
+      return 'needs-tap';
+    }
     triggerDataUrlDownload(blob, filename);
-    return;
+    return 'downloaded';
   }
 
   triggerBlobDownload(blob, filename);
+  return 'downloaded';
 }

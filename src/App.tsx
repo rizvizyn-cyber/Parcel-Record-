@@ -162,17 +162,34 @@ function loadInitialDrafts(): DraftState {
     const raw = localStorage.getItem(DRAFTS_STORAGE_KEY);
     if (!raw) return EMPTY_DRAFTS;
     const parsed = JSON.parse(raw) as Partial<DraftState>;
+    const todayStr = getTodayStr();
+    const bAmt = parsed.bAmt || '';
+    const bNote = parsed.bNote || '';
+    const pName = parsed.pName || '';
+    const pTrack = parsed.pTrack || '';
+    const pCnic = parsed.pCnic || '';
+    const pAmt = parsed.pAmt || '';
+
+    const rawBDate = parsed.bDate || '';
+    const bDate = rawBDate && (rawBDate === todayStr || Boolean(bAmt || bNote)) ? rawBDate : '';
+
+    const rawPDate = parsed.pDate || '';
+    const pDate =
+      rawPDate && (rawPDate === todayStr || Boolean(pName || pTrack || pCnic || pAmt))
+        ? rawPDate
+        : '';
+
     return {
-      bDate: parsed.bDate || '',
-      bAmt: parsed.bAmt || '',
-      bNote: parsed.bNote || '',
+      bDate,
+      bAmt,
+      bNote,
       bPay: parsed.bPay === 'CASH' || parsed.bPay === 'ONLINE' ? parsed.bPay : '',
-      pDate: parsed.pDate || '',
-      pName: parsed.pName || '',
-      pTrack: parsed.pTrack || '',
-      pCnic: parsed.pCnic || '',
+      pDate,
+      pName,
+      pTrack,
+      pCnic,
       pType: parsed.pType === 'NON' ? 'NON' : 'COD',
-      pAmt: parsed.pAmt || '',
+      pAmt,
       pPay: parsed.pPay === 'CASH' || parsed.pPay === 'ONLINE' ? parsed.pPay : '',
     };
   } catch {
@@ -338,12 +355,17 @@ export default function App() {
   }, []);
 
   const pushToast = useCallback(
-    (message: string, tone: ToastMessage['tone'] = 'success', undoAction?: () => void) => {
+    (
+      message: string,
+      tone: ToastMessage['tone'] = 'success',
+      undoAction?: () => void,
+      actionLabel?: string,
+    ) => {
       const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-      setToasts((prev) => [...prev.slice(-3), { id, message, tone, undoAction }]);
+      setToasts((prev) => [...prev.slice(-3), { id, message, tone, undoAction, actionLabel }]);
       toastTimersRef.current[id] = window.setTimeout(() => {
         dismissToast(id);
-      }, undoAction ? 5000 : 3500);
+      }, undoAction ? 6500 : 3500);
     },
     [dismissToast],
   );
@@ -579,55 +601,83 @@ export default function App() {
       });
 
       const pendingDays = Array.from(pastDatesWithEntries)
-        .filter((d) =>
-          automation.autoPdfOnLock
-            ? !lockedSet.has(d) && !exportedSet.has(d)
-            : !lockedSet.has(d),
-        )
+        .filter((d) => !lockedSet.has(d))
         .sort();
 
       if (pendingDays.length === 0) return;
 
-      const pendingSet = new Set(pendingDays);
-      const bForDays = snapshot.bookings.filter((b) => pendingSet.has(b.date));
-      const pForDays = snapshot.parcels.filter((p) => pendingSet.has(p.date));
+      updateDb((prev) => ({
+        ...prev,
+        lockedDays: Array.from(new Set([...prev.lockedDays, ...pendingDays])),
+      }));
 
-      if (automation.autoPdfOnLock) {
-        if (pendingDays.length === 1) {
-          const targetDay = pendingDays[0];
-          exportLedgerPdf({
-            title: `Daily Report — ${formatNiceDate(targetDay)}`,
-            subtitle: `Auto-locked on ${formatNiceDate(currentDate)}`,
-            filename: `parcel-pro-daily-${targetDay}.pdf`,
-            bookings: bForDays,
-            parcels: pForDays,
-          });
-          pushToast(`Auto-locked ${formatNiceDate(targetDay)} & generated PDF`);
-        } else {
-          exportLedgerPdf({
-            title: `Auto-Locked Days Report (${pendingDays.length} days)`,
-            subtitle: `${formatNiceDate(pendingDays[0])} – ${formatNiceDate(
-              pendingDays[pendingDays.length - 1],
-            )}`,
-            filename: `parcel-pro-auto-locked-${currentDate}.pdf`,
-            bookings: bForDays,
-            parcels: pForDays,
-          });
-          pushToast(`Auto-locked ${pendingDays.length} past days & generated PDF`);
-        }
+      const daysToPdf = automation.autoPdfOnLock
+        ? pendingDays.filter((d) => !exportedSet.has(d))
+        : [];
+
+      if (automation.autoPdfOnLock && daysToPdf.length > 0) {
+        const pdfSet = new Set(daysToPdf);
+        const bForDays = snapshot.bookings.filter((b) => pdfSet.has(b.date));
+        const pForDays = snapshot.parcels.filter((p) => pdfSet.has(p.date));
+        const pdfConfig =
+          daysToPdf.length === 1
+            ? {
+                title: `Daily Report — ${formatNiceDate(daysToPdf[0])}`,
+                subtitle: `Auto-locked on ${formatNiceDate(currentDate)}`,
+                filename: `parcel-pro-daily-${daysToPdf[0]}.pdf`,
+                bookings: bForDays,
+                parcels: pForDays,
+              }
+            : {
+                title: `Auto-Locked Days Report (${daysToPdf.length} days)`,
+                subtitle: `${formatNiceDate(daysToPdf[0])} – ${formatNiceDate(
+                  daysToPdf[daysToPdf.length - 1],
+                )}`,
+                filename: `parcel-pro-auto-locked-${currentDate}.pdf`,
+                bookings: bForDays,
+                parcels: pForDays,
+              };
+
+        void exportLedgerPdf({ ...pdfConfig, isAutoTriggered: true }).then((result) => {
+          if (result === 'needs-tap') {
+            const label =
+              pendingDays.length === 1
+                ? `Auto-locked ${formatNiceDate(pendingDays[0])}`
+                : `Auto-locked ${pendingDays.length} past days`;
+            pushToast(
+              label,
+              'info',
+              () => {
+                void exportLedgerPdf(pdfConfig).then(() => {
+                  updateDb((prev) => ({
+                    ...prev,
+                    exportedPdfDays: Array.from(
+                      new Set([...(prev.exportedPdfDays || []), ...daysToPdf]),
+                    ),
+                  }));
+                  pushToast('Locked-days PDF exported!');
+                });
+              },
+              'Export PDF',
+            );
+            return;
+          }
+
+          updateDb((prev) => ({
+            ...prev,
+            exportedPdfDays: Array.from(new Set([...(prev.exportedPdfDays || []), ...daysToPdf])),
+          }));
+          if (daysToPdf.length === 1) {
+            pushToast(`Auto-locked ${formatNiceDate(daysToPdf[0])} & generated PDF`);
+          } else {
+            pushToast(`Auto-locked ${daysToPdf.length} past days & generated PDF`);
+          }
+        });
       } else if (pendingDays.length === 1) {
         pushToast(`Auto-locked ${formatNiceDate(pendingDays[0])}`, 'info');
       } else {
         pushToast(`Auto-locked ${pendingDays.length} past days`, 'info');
       }
-
-      updateDb((prev) => ({
-        ...prev,
-        lockedDays: Array.from(new Set([...prev.lockedDays, ...pendingDays])),
-        exportedPdfDays: automation.autoPdfOnLock
-          ? Array.from(new Set([...(prev.exportedPdfDays || []), ...pendingDays]))
-          : prev.exportedPdfDays || [],
-      }));
     },
     [automation.autoLockPastDays, automation.autoPdfOnLock, pushToast, updateDb],
   );
@@ -640,7 +690,7 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [today, idbRecoveryTick, runAutoLockAndPdf]);
 
-  // Midnight & tab wake-up date rollover automation
+  // Midnight & tab wake-up date rollover automation (instant at 00:00:00 + Android wake listeners)
   useEffect(() => {
     const checkRollover = () => {
       const current = getTodayStr();
@@ -648,7 +698,16 @@ export default function App() {
         setToday(current);
         setEditingBooking(null);
         setEditingParcel(null);
-        pushToast(`New day started! (${formatNiceDate(current)})`, 'info');
+        setDrafts((prev) => {
+          const next: DraftState = {
+            ...prev,
+            bDate: prev.bAmt || prev.bNote ? prev.bDate : '',
+            pDate: prev.pName || prev.pTrack || prev.pCnic || prev.pAmt ? prev.pDate : '',
+          };
+          saveDurable(DRAFTS_STORAGE_KEY, JSON.stringify(next));
+          return next;
+        });
+        pushToast(`New day started (${formatNiceDate(current)}) — Today totals reset`, 'info');
       }
     };
 
@@ -658,12 +717,28 @@ export default function App() {
       }
     };
 
+    const now = new Date();
+    const nextMidnight = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate() + 1,
+      0,
+      0,
+      0,
+      250,
+    );
+    const msUntilMidnight = Math.max(1000, nextMidnight.getTime() - now.getTime());
+
+    const midnightTimer = window.setTimeout(checkRollover, msUntilMidnight);
     const interval = window.setInterval(checkRollover, 60000);
     window.addEventListener('focus', checkRollover);
+    window.addEventListener('pageshow', checkRollover);
     document.addEventListener('visibilitychange', handleVisibilityOrFocus);
     return () => {
+      window.clearTimeout(midnightTimer);
       window.clearInterval(interval);
       window.removeEventListener('focus', checkRollover);
+      window.removeEventListener('pageshow', checkRollover);
       document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
     };
   }, [today, pushToast]);
@@ -701,7 +776,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeTab, editingBooking, editingParcel, pendingDelete, isDeleteAllOpen, pushToast]);
+  }, [activeTab, editingBooking, editingParcel, pendingDelete, isDeleteAllOpen, navigateToTab, pushToast]);
 
   const handleSaveBooking = (payload: {
     date: string;
@@ -1446,9 +1521,9 @@ export default function App() {
                         t.undoAction?.();
                         dismissToast(t.id);
                       }}
-                      className="rounded-md bg-sky-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-sky-500"
+                      className="rounded-md bg-sky-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-sky-500 whitespace-nowrap"
                     >
-                      Undo
+                      {t.actionLabel || 'Undo'}
                     </button>
                   )}
                   <button

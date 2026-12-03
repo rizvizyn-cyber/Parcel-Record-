@@ -1,7 +1,7 @@
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { BookingRecord, ParcelRecord } from '../types';
-import { saveBlobSafe } from './fileSave';
+import { saveBlobSafe, SaveBlobResult } from './fileSave';
 import { formatCurrency } from './format';
 
 interface PdfExportOptions {
@@ -10,6 +10,7 @@ interface PdfExportOptions {
   filename: string;
   bookings: BookingRecord[];
   parcels: ParcelRecord[];
+  isAutoTriggered?: boolean;
 }
 
 export function exportLedgerPdf({
@@ -18,7 +19,8 @@ export function exportLedgerPdf({
   filename,
   bookings,
   parcels,
-}: PdfExportOptions): void {
+  isAutoTriggered = false,
+}: PdfExportOptions): Promise<SaveBlobResult> {
   const doc = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' });
   const pageWidth = doc.internal.pageSize.getWidth();
 
@@ -193,10 +195,11 @@ export function exportLedgerPdf({
   }
 
   const pdfBlob = doc.output('blob');
-  saveBlobSafe({
+  return saveBlobSafe({
     blob: pdfBlob,
     filename,
     mimeType: 'application/pdf',
     title,
+    isAutoTriggered,
   });
 }

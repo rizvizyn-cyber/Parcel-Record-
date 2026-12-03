@@ -69,11 +69,14 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
       if (selectedMonth === prevToday.slice(0, 7)) {
         setSelectedMonth(today.slice(0, 7));
       }
+      if (rangeStart === `${prevToday.slice(0, 7)}-01`) {
+        setRangeStart(`${today.slice(0, 7)}-01`);
+      }
       if (rangeEnd === prevToday) {
         setRangeEnd(today);
       }
     }
-  }, [today, selectedMonth, rangeEnd]);
+  }, [today, selectedMonth, rangeStart, rangeEnd]);
 
   const historyStatus = controlledHistoryStatus ?? localHistoryStatus;
   const setHistoryStatus = (next: WorkspacePrefs['historyStatus']) => {

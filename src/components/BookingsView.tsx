@@ -47,8 +47,13 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
   onToggleLockDay,
   onNotifyError,
 }) => {
+  const hasUnsavedDraft = Boolean(drafts.bAmt || drafts.bNote);
   const [date, setDate] = useState(
-    editingBooking ? editingBooking.date : drafts.bDate && drafts.bDate <= today ? drafts.bDate : today,
+    editingBooking
+      ? editingBooking.date
+      : drafts.bDate && drafts.bDate <= today && hasUnsavedDraft
+      ? drafts.bDate
+      : today,
   );
   const [amount, setAmount] = useState(editingBooking ? String(editingBooking.amount) : drafts.bAmt);
   const [note, setNote] = useState(editingBooking ? editingBooking.note || '' : drafts.bNote);
@@ -87,7 +92,8 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
           formSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         });
       } else {
-        setDate(drafts.bDate && drafts.bDate <= today ? drafts.bDate : today);
+        const keepDraftDate = Boolean(drafts.bAmt || drafts.bNote) && drafts.bDate && drafts.bDate <= today;
+        setDate(keepDraftDate ? drafts.bDate : today);
         setAmount(drafts.bAmt);
         setNote(drafts.bNote);
         setPay(drafts.bPay || defaultPay);
@@ -95,17 +101,19 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
     }
   }, [editingBooking, today, defaultPay, drafts.bDate, drafts.bAmt, drafts.bNote, drafts.bPay]);
 
-  // If midnight rolls over and user isn't editing or holding an explicit past draft date, advance date to today
+  // If midnight rolls over and user isn't editing or holding unsaved draft fields, advance date to today
   const prevTodayRef = useRef(today);
   useEffect(() => {
     if (today !== prevTodayRef.current) {
       prevTodayRef.current = today;
       if (!editingBooking && !drafts.bAmt && !drafts.bNote) {
         setDate(today);
-        onDraftChange({ bDate: today });
+        if (drafts.bDate) {
+          onDraftChange({ bDate: '' });
+        }
       }
     }
-  }, [today, editingBooking, drafts.bAmt, drafts.bNote, onDraftChange]);
+  }, [today, editingBooking, drafts.bAmt, drafts.bNote, drafts.bDate, onDraftChange]);
 
   const handleDateChange = (nextDate: string) => {
     const resolved = nextDate > today ? today : nextDate;

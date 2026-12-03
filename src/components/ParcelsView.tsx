@@ -57,8 +57,13 @@ export const ParcelsView: React.FC<ParcelsViewProps> = ({
   onToggleLockDay,
   onNotifyError,
 }) => {
+  const hasUnsavedDraft = Boolean(drafts.pName || drafts.pTrack || drafts.pCnic || drafts.pAmt);
   const [date, setDate] = useState(
-    editingParcel ? editingParcel.date : drafts.pDate && drafts.pDate <= today ? drafts.pDate : today,
+    editingParcel
+      ? editingParcel.date
+      : drafts.pDate && drafts.pDate <= today && hasUnsavedDraft
+      ? drafts.pDate
+      : today,
   );
   const [name, setName] = useState(editingParcel ? editingParcel.name || '' : drafts.pName);
   const [tracking, setTracking] = useState(editingParcel ? editingParcel.tracking || '' : drafts.pTrack);
@@ -117,7 +122,11 @@ export const ParcelsView: React.FC<ParcelsViewProps> = ({
           formSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         });
       } else {
-        setDate(drafts.pDate && drafts.pDate <= today ? drafts.pDate : today);
+        const keepDraftDate =
+          Boolean(drafts.pName || drafts.pTrack || drafts.pCnic || drafts.pAmt) &&
+          drafts.pDate &&
+          drafts.pDate <= today;
+        setDate(keepDraftDate ? drafts.pDate : today);
         setName(drafts.pName);
         setTracking(drafts.pTrack);
         setCnic(drafts.pCnic);
@@ -139,17 +148,19 @@ export const ParcelsView: React.FC<ParcelsViewProps> = ({
     drafts.pPay,
   ]);
 
-  // Advance clean date when midnight rolls over
+  // Advance clean date when midnight rolls over without pinning stale past dates
   const prevTodayRef = useRef(today);
   useEffect(() => {
     if (today !== prevTodayRef.current) {
       prevTodayRef.current = today;
       if (!editingParcel && !drafts.pName && !drafts.pTrack && !drafts.pCnic && !drafts.pAmt) {
         setDate(today);
-        onDraftChange({ pDate: today });
+        if (drafts.pDate) {
+          onDraftChange({ pDate: '' });
+        }
       }
     }
-  }, [today, editingParcel, drafts.pName, drafts.pTrack, drafts.pCnic, drafts.pAmt, onDraftChange]);
+  }, [today, editingParcel, drafts.pName, drafts.pTrack, drafts.pCnic, drafts.pAmt, drafts.pDate, onDraftChange]);
 
   const handleDateChange = (nextDate: string) => {
     const resolved = nextDate > today ? today : nextDate;
